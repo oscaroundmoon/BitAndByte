@@ -9,11 +9,21 @@ public class Door : MonoBehaviour
     public float frameTime = 0.1f;
 
     bool opened;
+    Animator animator;
+    bool usaAnimator;
+    static readonly int pEstado = Animator.StringToHash("Estado");   // 0 cerrada, 1 abrir, 2 cerrar
+
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+        usaAnimator = animator != null && animator.runtimeAnimatorController != null;
+    }
 
     public void Open()
     {
         if (opened) return;
         opened = true;
+        if (usaAnimator) animator.SetInteger(pEstado, 1);
         StartCoroutine(Animate());
     }
 
@@ -22,6 +32,7 @@ public class Door : MonoBehaviour
     {
         StopAllCoroutines();
         opened = false;
+        if (usaAnimator) animator.SetInteger(pEstado, 2);
         StartCoroutine(Close());
     }
 
@@ -31,7 +42,7 @@ public class Door : MonoBehaviour
         if (blocker != null) blocker.enabled = true;
         for (int i = openFrames.Length - 1; i >= 0; i--)
         {
-            sprite.sprite = openFrames[i];
+            if (!usaAnimator) sprite.sprite = openFrames[i];
             yield return new WaitForSeconds(frameTime);
         }
     }
@@ -42,7 +53,7 @@ public class Door : MonoBehaviour
         // El collider se quita a media animación: así nadie se queda empujando una reja que ya está subiendo
         for (int i = 0; i < openFrames.Length; i++)
         {
-            sprite.sprite = openFrames[i];
+            if (!usaAnimator) sprite.sprite = openFrames[i];
             if (i == 1 && blocker != null) blocker.enabled = false;
             yield return new WaitForSeconds(frameTime);
         }

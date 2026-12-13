@@ -66,12 +66,21 @@ public class JefeFinal : Enemigo
     protected override int DescargasParaAturdir => 2;   // necesita dos chispas de Bit para aturdirse
     bool golpeBit, golpeByte;   // golpes recibidos durante el aturdimiento actual
 
+    // Animator (Animaciones/Jefe/JefeAnimator): el parámetro Estado elige el clip
+    Animator animator;
+    bool usaAnim;
+    static readonly int pEstado = Animator.StringToHash("Estado");
+    // 0 Reposo, 1 Ataque, 2 Aturdido, 3 Glitch, 4 GlitchAtaque, 5 GlitchAturdido, 6 Caida, 7 DisolverSalir, 8 DisolverEntrar, 9 Morir
+    void Est(int n) { animator.SetInteger(pEstado, n); }
+
     protected override void Awake()
     {
         vidaMax = Mathf.Max(vidaMax, VidaJefe);
         base.Awake();
         tiempoAturdido = 4.5f;
         sr = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        usaAnim = animator != null && animator.runtimeAnimatorController != null;
         rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
         col = GetComponent<BoxCollider2D>();
@@ -100,7 +109,8 @@ public class JefeFinal : Enemigo
         if (!activo)
         {
             Flotar(false);
-            sr.sprite = reposo[(int)(Time.time * fpsReposo) % reposo.Length];
+            if (usaAnim) Est(0);
+            else sr.sprite = reposo[(int)(Time.time * fpsReposo) % reposo.Length];
             if (Time.time >= proximaBusqueda)
             {
                 proximaBusqueda = Time.time + 0.25f;
@@ -225,15 +235,22 @@ public class JefeFinal : Enemigo
     void Animar(bool aturdido)
     {
         bool gl = Glitch();
+        bool atqGl = gl && glitchAtaque != null && glitchAtaque.Length > 0;
         var rep = gl ? glitch : reposo;
-        var atq = gl && glitchAtaque != null && glitchAtaque.Length > 0 ? glitchAtaque : ataque;
+        var atq = atqGl ? glitchAtaque : ataque;
         if (aturdido)
         {
-            sr.sprite = atq[Mathf.Min(2, atq.Length - 1)];
+            if (usaAnim) Est(atqGl ? 5 : 2);
+            else sr.sprite = atq[Mathf.Min(2, atq.Length - 1)];
             sr.color = (int)(Time.time * 10f) % 2 == 0 ? new Color(1f, 0.94f, 0.6f) : Color.white;
             return;
         }
         if (!cambiandoFase) sr.color = ColorBase(gl);
+        if (usaAnim)
+        {
+            Est(atacando ? (atqGl ? 4 : 1) : (gl ? 3 : 0));
+            return;
+        }
         if (atacando) sr.sprite = atq[(int)(Time.time * 8f) % atq.Length];
         else if (gl)
         {
@@ -274,6 +291,7 @@ public class JefeFinal : Enemigo
         foreach (var j in FindObjectsByType<PlayerController2D>())
             j.checkpoint = new Vector2(inicioX + (j.isHeavy ? 2.2f : 1f), sueloY + 0.05f);
         CrearBarra();
+        Sonidos.Instancia?.CambiarMusica(Sonidos.Instancia.musicaJefe1);
         cam = FindAnyObjectByType<CameraFollowTwo>();
         if (cam != null) { camMinOriginal = cam.minPosition; camMaxOriginal = cam.maxPosition; }
         rutina = StartCoroutine(Rutina());
@@ -534,7 +552,8 @@ public class JefeFinal : Enemigo
         sr.color = Color.white;
         yield return Disolver(false);
         col.enabled = true;
-        sr.sprite = (ataque != null && ataque.Length > 0) ? ataque[Mathf.Min(1, ataque.Length - 1)] : sr.sprite;
+        if (usaAnim) Est(6);
+        else sr.sprite = (ataque != null && ataque.Length > 0) ? ataque[Mathf.Min(1, ataque.Length - 1)] : sr.sprite;
         while (transform.position.y > sueloY + 0.02f)
         {
             Vector3 p = transform.position;
@@ -566,6 +585,12 @@ public class JefeFinal : Enemigo
     IEnumerator Disolver(bool salir)
     {
         if (disolver == null || disolver.Length == 0) yield break;
+        if (usaAnim)
+        {
+            Est(salir ? 7 : 8);
+            yield return Esperar(0.07f * disolver.Length);
+            yield break;
+        }
         for (int k = 0; k < disolver.Length; k++)
         {
             int i = salir ? k : disolver.Length - 1 - k;
@@ -629,6 +654,7 @@ public class JefeFinal : Enemigo
         if (Muerto) return;
         StartCoroutine(Destello());
         if (Fase() > antes) StartCoroutine(CambioDeFase());
+        if (antes < 2 && Fase() >= 2) Sonidos.Instancia?.CambiarMusica(Sonidos.Instancia.musicaJefe2);
     }
 
     IEnumerator Destello()
@@ -688,6 +714,7 @@ public class JefeFinal : Enemigo
         activo = false;
         StopAllCoroutines();
         if (barra != null) Destroy(barra);
+        Sonidos.Instancia?.MusicaDelNivel();     // la fanfarria de victoria suena hasta que entran al portal
         SoltarCamara();
         LimpiarArena();
         col.enabled = false;
@@ -707,9 +734,10 @@ public class JefeFinal : Enemigo
     {
         Sonidos.Instancia?.Sonar(Sonidos.Instancia.aplastar);
         Vector3 origen = transform.position;
+        if (usaAnim) Est(9);
         foreach (var frame in morir)
         {
-            sr.sprite = frame;
+            if (!usaAnim) sr.sprite = frame;
             for (int i = 0; i < 6; i++)
             {
                 transform.position = origen + new Vector3(Random.Range(-0.12f, 0.12f), 0f, 0f);

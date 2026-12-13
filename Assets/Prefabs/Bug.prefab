@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3194486435327221437}
   - component: {fileID: 1971444979427863387}
   - component: {fileID: 8760638716863053190}
+  - component: {fileID: 1168959347}
   m_Layer: 8
   m_Name: Bug
   m_TagString: Untagged
@@ -188,3 +189,25 @@ MonoBehaviour:
   - {fileID: 5015826107608287657, guid: 4cb3a4ec6dc996a448dd3c9e06ea8b03, type: 3}
   - {fileID: -6045880831762396545, guid: 4cb3a4ec6dc996a448dd3c9e06ea8b03, type: 3}
   squashed: {fileID: -3776108516493248109, guid: b556280662d22ad41a2ab72a0a211c7d, type: 3}
+--- !u!95 &1168959347
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886207564626922267}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 43d8c0390c5c5163b7bc844bfa5e0292, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

@@ -14,11 +14,16 @@ public class Bug : MonoBehaviour
     float startX;
     int direction = -1;
     bool dead;
+    Animator animator;
+    bool usaAnimator;
+    static readonly int pAplastado = Animator.StringToHash("Aplastado");
 
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        usaAnimator = animator != null && animator.runtimeAnimatorController != null;
         startX = transform.position.x;
         body.freezeRotation = true;
         ChoqueEnemigos.Registrar(gameObject);
@@ -35,7 +40,7 @@ public class Bug : MonoBehaviour
     void Update()
     {
         if (dead || walk.Length == 0) return;
-        sprite.sprite = walk[(int)(Time.time * 8f) % walk.Length];
+        if (!usaAnimator) sprite.sprite = walk[(int)(Time.time * 8f) % walk.Length];
         sprite.flipX = direction < 0;
     }
 
@@ -56,7 +61,8 @@ public class Bug : MonoBehaviour
         dead = true;
         if (ControlNivel.Instancia != null) ControlNivel.Instancia.SumarPuntos(100);
         Sonidos.Instancia?.Sonar(Sonidos.Instancia.aplastar);
-        sprite.sprite = squashed;
+        if (usaAnimator) animator.SetBool(pAplastado, true);
+        else sprite.sprite = squashed;
         body.simulated = false;
         Destroy(gameObject, 0.6f);
     }

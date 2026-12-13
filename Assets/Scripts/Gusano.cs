@@ -23,6 +23,10 @@ public class Gusano : Enemigo
     SpriteRenderer sprite;
     float startX;
     int direction = -1;
+    Animator animator;
+    bool usaAnimator;
+    static readonly int pAturdido = Animator.StringToHash("Aturdido");
+    static readonly int pMuerto = Animator.StringToHash("Muerto");
 
     // "!" que aparece al detectar a un jugador
     Transform alerta;
@@ -38,6 +42,8 @@ public class Gusano : Enemigo
         base.Awake();
         body = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        usaAnimator = animator != null && animator.runtimeAnimatorController != null;
         startX = transform.position.x;
         // persigue más lejos y por más tiempo, pero lo detecta desde la distancia de siempre
         distanciaMaxima = Mathf.Max(distanciaMaxima, 9f);
@@ -100,13 +106,15 @@ public class Gusano : Enemigo
         if (Aturdido)
         {
             // quieto en el primer cuadro y parpadeando en amarillo
-            sprite.sprite = walk[0];
+            if (usaAnimator) animator.SetBool(pAturdido, true);
+            else sprite.sprite = walk[0];
             sprite.color = (int)(Time.time * 10f) % 2 == 0 ? new Color(1f, 0.94f, 0.6f) : Color.white;
             return;
         }
 
         sprite.color = Color.white;
-        sprite.sprite = walk[(int)(Time.time * walkFps) % walk.Length];
+        if (usaAnimator) animator.SetBool(pAturdido, false);
+        else sprite.sprite = walk[(int)(Time.time * walkFps) % walk.Length];
         sprite.flipX = direction < 0;
     }
 
@@ -210,11 +218,19 @@ public class Gusano : Enemigo
         sprite.color = Color.white;
         body.simulated = false;
         Sonidos.Instancia?.Sonar(Sonidos.Instancia.aplastar);
+        if (usaAnimator) animator.SetBool(pMuerto, true);
         StartCoroutine(AnimarMuerte());
     }
 
     IEnumerator AnimarMuerte()
     {
+        if (usaAnimator)
+        {
+            // el Animator reproduce los cuadros de muerte; aquí solo se espera a que terminen
+            yield return new WaitForSeconds(die.Length * 0.15f);
+            Destroy(gameObject);
+            yield break;
+        }
         foreach (var frame in die)
         {
             sprite.sprite = frame;

@@ -32,6 +32,9 @@ public class PlayerAttack : MonoBehaviour
 
     PlayerController2D player;
     SpriteRenderer sprite;
+    Animator animator;
+    bool usaAnimator;
+    static readonly int pAtaque = Animator.StringToHash("Ataque");
     float listoEn, impactoEn, ataqueHasta, ataqueInicio;
     bool pendiente;
     Transform barra;
@@ -41,6 +44,8 @@ public class PlayerAttack : MonoBehaviour
     {
         player = GetComponent<PlayerController2D>();
         sprite = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        usaAnimator = animator != null && animator.runtimeAnimatorController != null;
         cooldown = Mathf.Max(cooldown, tipo == Tipo.Descarga ? cooldownMinimoBit : cooldownMinimoByte);
         CrearBarra();
     }
@@ -85,10 +90,11 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-    // Se ejecuta después del animador y le gana el sprite mientras ataca
+    // Con Animator solo le avisa cuándo está atacando; sin Animator pone los cuadros a mano
     void LateUpdate()
     {
         ActualizarBarra();
+        if (usaAnimator) { animator.SetBool(pAtaque, Time.time < ataqueHasta); return; }
         if (Time.time >= ataqueHasta || cuadrosAtaque.Length == 0) return;
         int i = Mathf.Min(cuadrosAtaque.Length - 1, (int)((Time.time - ataqueInicio) * fpsAtaque));
         sprite.sprite = cuadrosAtaque[i];

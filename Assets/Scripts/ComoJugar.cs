@@ -32,7 +32,13 @@ public class ComoJugar : MonoBehaviour
         return c;
     }
 
-    void OnDestroy() { Activo = false; }
+    bool musicaRegistrada;
+
+    void OnDestroy()
+    {
+        Activo = false;
+        if (musicaRegistrada) { musicaRegistrada = false; Sonidos.Instancia?.SalirInterfaz(); }
+    }
 
     public void Cerrar()
     {
@@ -86,6 +92,8 @@ public class ComoJugar : MonoBehaviour
     void Construir()
     {
         Activo = true;
+        musicaRegistrada = true;
+        Sonidos.Instancia?.EntrarInterfaz();
         g = GuiaAssets.Cargar();
         var raiz = transform;
 

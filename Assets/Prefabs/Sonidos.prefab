@@ -54,4 +54,10 @@ MonoBehaviour:
   derrota: {fileID: 8300000, guid: 6d21f3d1e6de94a45b7c6bb3dc8385fe, type: 3}
   musicaMenu: {fileID: 8300000, guid: 1eedff63e0357b4438b731672bfffa12, type: 3}
   musicaNivel: {fileID: 8300000, guid: 21eb0a69c7719f3429b89b796d72e3ef, type: 3}
+  musicaNivel1: {fileID: 8300000, guid: 15528067eb784f74cb4c03196787b6c9, type: 3}
+  musicaNivel2: {fileID: 8300000, guid: 46b31b297327d2e44bff223849046cb0, type: 3}
+  musicaNivel3: {fileID: 8300000, guid: 21eb0a69c7719f3429b89b796d72e3ef, type: 3}
+  musicaInterfaces: {fileID: 8300000, guid: 28e63f74cb91d8f46aaad69356fae2c4, type: 3}
+  musicaJefe1: {fileID: 8300000, guid: 360771298ac31d94a98ca59bfeed12eb, type: 3}
+  musicaJefe2: {fileID: 8300000, guid: 87f197a260ef99f4bbd2dccc84f3e399, type: 3}
   volumenMusica: 0.4

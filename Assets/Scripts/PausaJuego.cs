@@ -57,7 +57,8 @@ public class PausaJuego : MonoBehaviour
         pausado = true;
         escalaPrevia = Time.timeScale;
         Time.timeScale = 0f;
-        AudioListener.pause = true;
+        AudioListener.pause = true;     // los efectos se congelan; la música sigue (ver Sonidos)
+        Sonidos.Instancia?.EntrarInterfaz();
         Construir();
     }
 
@@ -67,6 +68,7 @@ public class PausaJuego : MonoBehaviour
         pausado = false;
         Time.timeScale = escalaPrevia <= 0f ? 1f : escalaPrevia;
         AudioListener.pause = false;
+        Sonidos.Instancia?.SalirInterfaz();
         if (canvas != null) Destroy(canvas.gameObject);
         canvas = null;
     }

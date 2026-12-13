@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1900100004}
   - component: {fileID: 1900100005}
   - component: {fileID: 1900100006}
+  - component: {fileID: 1148318344}
   m_Layer: 8
   m_Name: Spyware
   m_TagString: Untagged
@@ -208,3 +209,25 @@ MonoBehaviour:
   suelo:
     serializedVersion: 2
     m_Bits: 8
+--- !u!95 &1148318344
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900100001}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1ca2cfac075659c496d3752fba17a6c6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

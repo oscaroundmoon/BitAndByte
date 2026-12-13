@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2137527375251244374}
   - component: {fileID: 4779565635469383811}
   - component: {fileID: 511159239199103390}
+  - component: {fileID: 1153225108}
   m_Layer: 0
   m_Name: Fragmento
   m_TagString: Untagged
@@ -171,3 +172,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a84d72fc3449e8a4d8c26330f0f6b413, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fragment
+--- !u!95 &1153225108
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684990043700219171}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4ee7438145e65127994821f5fc2ef22a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

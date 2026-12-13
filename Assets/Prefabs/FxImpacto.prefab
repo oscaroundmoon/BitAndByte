@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5750482061666403899}
   - component: {fileID: 3033303767683909162}
   - component: {fileID: 93573532066168493}
+  - component: {fileID: 1044533029}
   m_Layer: 0
   m_Name: FxImpacto
   m_TagString: Untagged
@@ -111,3 +112,25 @@ MonoBehaviour:
   - {fileID: 7630672079657102867, guid: 23550a1e9b2cd4c4f80e8523a2df3c71, type: 3}
   - {fileID: -2108583739241136677, guid: 23550a1e9b2cd4c4f80e8523a2df3c71, type: 3}
   fps: 14
+--- !u!95 &1044533029
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4230440637032293198}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ceebd7f7274459bcbd641861abbeb640, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

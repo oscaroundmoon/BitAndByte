@@ -44,12 +44,19 @@ public class Spyware : Enemigo
     Vector2 origen;
     float proximoDisparo;
     bool disparando;
+    Animator animator;
+    bool usaAnimator;
+    static readonly int pAturdido = Animator.StringToHash("Aturdido");
+    static readonly int pDisparando = Animator.StringToHash("Disparando");
+    static readonly int pMuerto = Animator.StringToHash("Muerto");
 
     protected override void Awake()
     {
         base.Awake();
         body = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        usaAnimator = animator != null && animator.runtimeAnimatorController != null;
         cuerpo = GetComponent<BoxCollider2D>();
         origen = transform.position;
         body.freezeRotation = true;
@@ -119,18 +126,23 @@ public class Spyware : Enemigo
     {
         ActualizarAlerta();
         if (Muerto) return;
+        if (usaAnimator)
+        {
+            animator.SetBool(pAturdido, estado == Estado.Cayendo);
+            animator.SetBool(pDisparando, disparando);
+        }
 
         if (estado == Estado.Cayendo)
         {
             // aturdido: quieto y parpadeando en amarillo
-            if (flotar.Length > 0) sprite.sprite = flotar[0];
+            if (!usaAnimator && flotar.Length > 0) sprite.sprite = flotar[0];
             sprite.color = (int)(Time.time * 10f) % 2 == 0 ? new Color(1f, 0.94f, 0.6f) : Color.white;
             return;
         }
 
         sprite.color = Color.white;
 
-        if (!disparando && flotar.Length > 0)
+        if (!usaAnimator && !disparando && flotar.Length > 0)
             sprite.sprite = flotar[(int)(Time.time * fpsFlotar) % flotar.Length];
 
         if (estado == Estado.Flotando)
@@ -184,7 +196,7 @@ public class Spyware : Enemigo
         float fin = Time.time + aviso;
         while (Time.time < fin && estado == Estado.Flotando)
         {
-            if (disparar.Length > 0) sprite.sprite = disparar[(int)(Time.time * 8f) % disparar.Length];
+            if (!usaAnimator && disparar.Length > 0) sprite.sprite = disparar[(int)(Time.time * 8f) % disparar.Length];
             yield return null;
         }
         if (estado == Estado.Flotando && objetivo != null)
@@ -255,11 +267,18 @@ public class Spyware : Enemigo
         body.simulated = false;
         Sonidos.Instancia?.Sonar(Sonidos.Instancia.aplastar);
         StopAllCoroutines();
+        if (usaAnimator) animator.SetBool(pMuerto, true);
         StartCoroutine(AnimarMuerte());
     }
 
     IEnumerator AnimarMuerte()
     {
+        if (usaAnimator)
+        {
+            yield return new WaitForSeconds(morir.Length * 0.15f);
+            Destroy(gameObject);
+            yield break;
+        }
         foreach (var frame in morir)
         {
             sprite.sprite = frame;

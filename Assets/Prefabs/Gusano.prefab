@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3194486435327221437}
   - component: {fileID: 1971444979427863387}
   - component: {fileID: 3119420628169221451}
+  - component: {fileID: 1150015826}
   m_Layer: 8
   m_Name: Gusano
   m_TagString: Untagged
@@ -194,3 +195,25 @@ MonoBehaviour:
   - {fileID: -1968869265497285114, guid: 2d179eef4b0b38d4c9a3f250ecd6b26e, type: 3}
   - {fileID: -7746987021478677238, guid: 2d179eef4b0b38d4c9a3f250ecd6b26e, type: 3}
   walkFps: 7
+--- !u!95 &1150015826
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886207564626922267}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a3992dd70ed9536ea9aa275f1f41c4a0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

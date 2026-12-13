@@ -114,6 +114,21 @@ public class MarcadorHUD : MonoBehaviour
         return rt;
     }
 
+    int corazonesVisibles = -1;
+
+    // Los corazones visibles (3, o 4 con la vida extra) quedan centrados en su caja
+    void CentrarCorazones(int n)
+    {
+        if (n == corazonesVisibles || n <= 0) return;
+        corazonesVisibles = n;
+        const float centroCaja = 130f, paso = 54f;
+        for (int i = 0; i < corazones.Length; i++)
+        {
+            var rt = corazones[i].rectTransform;
+            rt.anchoredPosition = new Vector2(centroCaja + (i - (n - 1) * 0.5f) * paso, rt.anchoredPosition.y);
+        }
+    }
+
     void Update()
     {
         var control = ControlNivel.Instancia;
@@ -125,6 +140,7 @@ public class MarcadorHUD : MonoBehaviour
             corazones[i].enabled = i < control.vidasMax || i < control.vidas;
             corazones[i].sprite = i < control.vidas ? lleno : vacio;
         }
+        CentrarCorazones(Mathf.Min(corazones.Length, Mathf.Max(control.vidasMax, control.vidas)));
 
         textoFragmentos.text = control.FragmentosAcumulados + "/" + control.TotalAcumulado;
         if (textoPuntos != null) textoPuntos.text = "PTS " + control.Puntos.ToString("0000");
