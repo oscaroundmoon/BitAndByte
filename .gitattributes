@@ -1,0 +1,24 @@
+# Normaliza finales de línea
+* text=auto
+
+# Escenas, prefabs y assets de Unity (texto YAML): mezcla más inteligente
+*.unity merge=unityyamlmerge eol=lf
+*.prefab merge=unityyamlmerge eol=lf
+*.asset merge=unityyamlmerge eol=lf
+*.meta merge=unityyamlmerge eol=lf
+*.controller merge=unityyamlmerge eol=lf
+*.anim merge=unityyamlmerge eol=lf
+*.mat merge=unityyamlmerge eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.psd binary
+*.aseprite binary

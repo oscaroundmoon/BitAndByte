@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f4ceb76992f2a3439c72812e1043341, type: 3}
+  m_Name: GuiaAssets
+  m_EditorClassIdentifier: Assembly-CSharp::GuiaAssets
+  fuente: {fileID: 11400000, guid: afbc36d8363d8d141965c918e96e2208, type: 2}
+  fondo: {fileID: 21300000, guid: af98ed813c9e6c34bbb206f21e29c54a, type: 3}
+  bit: {fileID: 7444485512418243074, guid: 60fb9bc509b351e4c817180639ba3290, type: 3}
+  byteSpr: {fileID: -94322324667116768, guid: 870e7bd991a72074aa44fbeb3c5bf368, type: 3}
+  bug: {fileID: 3283810885410070007, guid: 4cb3a4ec6dc996a448dd3c9e06ea8b03, type: 3}
+  gusano: {fileID: 6584984149887496935, guid: 4145d2558bbdfc24b87da84871c4cfc0, type: 3}
+  spyware: {fileID: 7645518597332258759, guid: 08f8e443e64c2a34e9ec756cb438fdcd, type: 3}
+  jefe: {fileID: -6093959689395402022, guid: 19efac14eb48b8a4ba2b1df04380665b, type: 3}
+  fragmento: {fileID: -466333841702755161, guid: 056beae0b31e1f94592c6c23803b009e, type: 3}
+  bateria: {fileID: 5202368397998142784, guid: a73b06e9bff4e5649964b51352274f15, type: 3}
+  vida: {fileID: 7530848281698904927, guid: 40e8955917ae4dd419501e0cacf5a58d, type: 3}
+  firewall: {fileID: 8234358096272981687, guid: 5750fc36b82645f48953e1282e3f5daf, type: 3}
+  overclock: {fileID: 5553197385454528506, guid: e0571602831c9fa49863c3bb5c16b3dc, type: 3}
+  nodo: {fileID: 8044197495331490847, guid: 650c8148dd073f340a68a2905fed2d8b, type: 3}
+  nodoOn: {fileID: 6703686735935953291, guid: 650c8148dd073f340a68a2905fed2d8b, type: 3}
+  placa: {fileID: -1493234058564937952, guid: da61f449d3b8f7e44a122427ecc43958, type: 3}
+  caja: {fileID: 2000304209446663143, guid: 41e7213e4b7765d46b42aa056f7d999e, type: 3}
+  portal: {fileID: -5816642994671486895, guid: 8daf1b0977497184eb23541c6373ce71, type: 3}
+  nota: {fileID: 2196572006707399631, guid: db42c209005acb342aed9a1ad05e98a0, type: 3}
+  banda: {fileID: -8406683812844151941, guid: 7199029c992940b4c908234c45e039bc, type: 3}
+  ventilador: {fileID: -7920822250991653403, guid: df16dc94ec09e6a4ba0a8c731dcf1aea, type: 3}
+  pisoFragil: {fileID: -4006550718214462219, guid: cd8d3f356b090ad4a92aa4c0669327be, type: 3}
+  elevador: {fileID: -6033319838305256496, guid: 4ad7ed93ca2197c4aa52c3ccca641ead, type: 3}
+  ram: {fileID: 7039161646375074621, guid: 36f04fb3285474a40abb09336761d38b, type: 3}
+  reja: {fileID: 1465337537337512622, guid: 4c51f1112d6cfdf4ca8c3e0934585243, type: 3}
+  agua: {fileID: 133434307432370156, guid: b1367bf94b0f45043a8039e5ea4b02cc, type: 3}
+  corrupto: {fileID: -4300790639318320502, guid: 81a22f2f34514904fa80c03d3217d300, type: 3}
+  animBit:
+  - {fileID: 7444485512418243074, guid: 60fb9bc509b351e4c817180639ba3290, type: 3}
+  - {fileID: 1075839460970765888, guid: 60fb9bc509b351e4c817180639ba3290, type: 3}
+  - {fileID: -6377782018482139348, guid: 60fb9bc509b351e4c817180639ba3290, type: 3}
+  - {fileID: -454519414649537768, guid: 60fb9bc509b351e4c817180639ba3290, type: 3}
+  - {fileID: 2225543519931540155, guid: 60fb9bc509b351e4c817180639ba3290, type: 3}
+  - {fileID: 3330698003994341982, guid: 60fb9bc509b351e4c817180639ba3290, type: 3}
+  animByte:
+  - {fileID: -94322324667116768, guid: 870e7bd991a72074aa44fbeb3c5bf368, type: 3}
+  - {fileID: 2068227577961054160, guid: 870e7bd991a72074aa44fbeb3c5bf368, type: 3}
+  - {fileID: -3033273963763348492, guid: 870e7bd991a72074aa44fbeb3c5bf368, type: 3}
+  - {fileID: -681882325140570890, guid: 870e7bd991a72074aa44fbeb3c5bf368, type: 3}
+  - {fileID: 4130030685083992336, guid: 870e7bd991a72074aa44fbeb3c5bf368, type: 3}
+  - {fileID: -1690969827328042555, guid: 870e7bd991a72074aa44fbeb3c5bf368, type: 3}
+  animBug:
+  - {fileID: 3283810885410070007, guid: 4cb3a4ec6dc996a448dd3c9e06ea8b03, type: 3}
+  - {fileID: -3707810628386981390, guid: 4cb3a4ec6dc996a448dd3c9e06ea8b03, type: 3}
+  - {fileID: 5015826107608287657, guid: 4cb3a4ec6dc996a448dd3c9e06ea8b03, type: 3}
+  - {fileID: -6045880831762396545, guid: 4cb3a4ec6dc996a448dd3c9e06ea8b03, type: 3}
+  animGusano:
+  - {fileID: 6584984149887496935, guid: 4145d2558bbdfc24b87da84871c4cfc0, type: 3}
+  - {fileID: 191351963, guid: 4145d2558bbdfc24b87da84871c4cfc0, type: 3}
+  - {fileID: -561396900, guid: 4145d2558bbdfc24b87da84871c4cfc0, type: 3}
+  - {fileID: 129723500, guid: 4145d2558bbdfc24b87da84871c4cfc0, type: 3}
+  animSpyware:
+  - {fileID: 7645518597332258759, guid: 08f8e443e64c2a34e9ec756cb438fdcd, type: 3}
+  - {fileID: -3245871807375782833, guid: 08f8e443e64c2a34e9ec756cb438fdcd, type: 3}
+  - {fileID: 1382226501965124591, guid: 08f8e443e64c2a34e9ec756cb438fdcd, type: 3}
+  - {fileID: 7487922423844776387, guid: 08f8e443e64c2a34e9ec756cb438fdcd, type: 3}
+  animJefe:
+  - {fileID: -6093959689395402022, guid: 19efac14eb48b8a4ba2b1df04380665b, type: 3}
+  - {fileID: 6891055225370448816, guid: 19efac14eb48b8a4ba2b1df04380665b, type: 3}
+  - {fileID: 4627494467180695425, guid: 19efac14eb48b8a4ba2b1df04380665b, type: 3}
+  - {fileID: 3116205531248569970, guid: 19efac14eb48b8a4ba2b1df04380665b, type: 3}
+  animFragmento:
+  - {fileID: -466333841702755161, guid: 056beae0b31e1f94592c6c23803b009e, type: 3}
+  - {fileID: 7962247038649105735, guid: 056beae0b31e1f94592c6c23803b009e, type: 3}
+  - {fileID: -1971970484512350760, guid: 056beae0b31e1f94592c6c23803b009e, type: 3}
+  - {fileID: 3593112717851064071, guid: 056beae0b31e1f94592c6c23803b009e, type: 3}
+  animPortal:
+  - {fileID: -5816642994671486895, guid: 8daf1b0977497184eb23541c6373ce71, type: 3}
+  - {fileID: 2720290072527178061, guid: 8daf1b0977497184eb23541c6373ce71, type: 3}
+  - {fileID: -68809774801260167, guid: 8daf1b0977497184eb23541c6373ce71, type: 3}
+  - {fileID: -4604820735629425415, guid: 8daf1b0977497184eb23541c6373ce71, type: 3}
+  animVentilador:
+  - {fileID: -7920822250991653403, guid: df16dc94ec09e6a4ba0a8c731dcf1aea, type: 3}
+  - {fileID: 418249676, guid: df16dc94ec09e6a4ba0a8c731dcf1aea, type: 3}
+  - {fileID: -495543541, guid: df16dc94ec09e6a4ba0a8c731dcf1aea, type: 3}
+  - {fileID: 692937474, guid: df16dc94ec09e6a4ba0a8c731dcf1aea, type: 3}
+  animBanda:
+  - {fileID: -8406683812844151941, guid: 7199029c992940b4c908234c45e039bc, type: 3}
+  - {fileID: -1932429263, guid: 7199029c992940b4c908234c45e039bc, type: 3}
+  - {fileID: -106236750, guid: 7199029c992940b4c908234c45e039bc, type: 3}
+  - {fileID: 383561978, guid: 7199029c992940b4c908234c45e039bc, type: 3}
+  animAgua:
+  - {fileID: 133434307432370156, guid: b1367bf94b0f45043a8039e5ea4b02cc, type: 3}
+  - {fileID: -1515171996, guid: b1367bf94b0f45043a8039e5ea4b02cc, type: 3}
+  - {fileID: 1357179734, guid: b1367bf94b0f45043a8039e5ea4b02cc, type: 3}
+  - {fileID: -743859694, guid: b1367bf94b0f45043a8039e5ea4b02cc, type: 3}
+  animCorrupto:
+  - {fileID: -4300790639318320502, guid: 81a22f2f34514904fa80c03d3217d300, type: 3}
+  - {fileID: 1069976343, guid: 81a22f2f34514904fa80c03d3217d300, type: 3}
+  - {fileID: -121148954, guid: 81a22f2f34514904fa80c03d3217d300, type: 3}
+  - {fileID: 1041624550, guid: 81a22f2f34514904fa80c03d3217d300, type: 3}

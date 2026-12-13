@@ -1,0 +1,321 @@
+fileFormatVersion: 2
+guid: 273584c6119fb0548a009e71fcd0e59c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8995516725842806874
+    second: jefe_disolver_0
+  - first:
+      213: -3955856835590174349
+    second: jefe_disolver_1
+  - first:
+      213: -8903363364233903015
+    second: jefe_disolver_2
+  - first:
+      213: -5786245819688449719
+    second: jefe_disolver_3
+  - first:
+      213: 463079153192335306
+    second: jefe_disolver_4
+  - first:
+      213: -1156944345104990806
+    second: jefe_disolver_5
+  - first:
+      213: 6499612856621085441
+    second: jefe_disolver_6
+  - first:
+      213: -7431446460228797928
+    second: jefe_disolver_7
+  - first:
+      213: 434391452747832840
+    second: jefe_disolver_8
+  - first:
+      213: 4568574419225518886
+    second: jefe_disolver_9
+  - first:
+      213: -8559693997018566462
+    second: jefe_disolver_10
+  - first:
+      213: 1698619293182274285
+    second: jefe_disolver_11
+  - first:
+      213: -1353069729951326412
+    second: jefe_disolver_12
+  - first:
+      213: 1180832782615256752
+    second: jefe_disolver_13
+  - first:
+      213: 3538241065625106162
+    second: jefe_disolver_14
+  - first:
+      213: -2799341999533040708
+    second: jefe_disolver_15
+  - first:
+      213: 8702465992986867474
+    second: jefe_disolver_16
+  - first:
+      213: 5655608789346779404
+    second: jefe_disolver_17
+  - first:
+      213: -4706682541989553447
+    second: jefe_disolver_18
+  - first:
+      213: -4401876455858485894
+    second: jefe_disolver_19
+  - first:
+      213: 6947425034229491882
+    second: jefe_disolver_20
+  - first:
+      213: -4237476467674576590
+    second: jefe_disolver_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jefe_disolver_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9209f57dcc26e7444a1fee0528ff71a6
+      internalID: -8995516725842806874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jefe_disolver_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8962224bd2e95634c8ada785d8e20e5e
+      internalID: -3955856835590174349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jefe_disolver_2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db052ad1d2315544ea58647de0700f3b
+      internalID: -8903363364233903015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jefe_disolver_3
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8101015db62dc79428651fc8a996034a
+      internalID: -5786245819688449719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 57b0517ce3477684394f50bf603d5800
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jefe_disolver_0: -8995516725842806874
+      jefe_disolver_1: -3955856835590174349
+      jefe_disolver_10: -8559693997018566462
+      jefe_disolver_11: 1698619293182274285
+      jefe_disolver_12: -1353069729951326412
+      jefe_disolver_13: 1180832782615256752
+      jefe_disolver_14: 3538241065625106162
+      jefe_disolver_15: -2799341999533040708
+      jefe_disolver_16: 8702465992986867474
+      jefe_disolver_17: 5655608789346779404
+      jefe_disolver_18: -4706682541989553447
+      jefe_disolver_19: -4401876455858485894
+      jefe_disolver_2: -8903363364233903015
+      jefe_disolver_20: 6947425034229491882
+      jefe_disolver_21: -4237476467674576590
+      jefe_disolver_3: -5786245819688449719
+      jefe_disolver_4: 463079153192335306
+      jefe_disolver_5: -1156944345104990806
+      jefe_disolver_6: 6499612856621085441
+      jefe_disolver_7: -7431446460228797928
+      jefe_disolver_8: 434391452747832840
+      jefe_disolver_9: 4568574419225518886
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
