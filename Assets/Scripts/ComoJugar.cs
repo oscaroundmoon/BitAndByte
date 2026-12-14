@@ -11,9 +11,11 @@ public class ComoJugar : MonoBehaviour
     public static int FrameCierre = -1;
 
     System.Action alCerrar;
-    RectTransform contenido;
-    GameObject[] paginas;
-    BotonPixel[] tabs;
+    // Estos campos se guardan en el prefab Resources/PantallaComoJugar
+    [SerializeField] RectTransform contenido;
+    [SerializeField] GameObject[] paginas;
+    [SerializeField] BotonPixel[] tabs;
+    [SerializeField] BotonPixel volver;
     int actual;
     float tCambio;
     GuiaAssets g;
@@ -25,6 +27,25 @@ public class ComoJugar : MonoBehaviour
     public static ComoJugar Abrir(System.Action alCerrar = null)
     {
         if (Activo) return null;
+
+        // Versión hecha a mano en el editor: prefab Assets/Resources/PantallaComoJugar.prefab
+        var plantilla = Resources.Load<GameObject>("PantallaComoJugar");
+        if (plantilla != null)
+        {
+            PixelUI.AsegurarEventSystem();
+            var go = Instantiate(plantilla);
+            go.name = "ComoJugar";
+            var cp = go.GetComponent<ComoJugar>();
+            if (cp != null && cp.PrefabValido())
+            {
+                cp.alCerrar = alCerrar;
+                cp.IniciarDesdePrefab();
+                return cp;
+            }
+            Destroy(go);
+        }
+
+        // Respaldo: si no existe el prefab, la pantalla se arma completa desde código
         var canvas = PixelUI.CrearCanvas("ComoJugar", 300);
         var c = canvas.gameObject.AddComponent<ComoJugar>();
         c.alCerrar = alCerrar;
@@ -89,11 +110,52 @@ public class ComoJugar : MonoBehaviour
 
     // ───────── Estructura ─────────
 
+    bool PrefabValido()
+    {
+        if (contenido == null || volver == null || paginas == null || tabs == null) return false;
+        if (paginas.Length == 0 || paginas.Length != tabs.Length) return false;
+        foreach (var p in paginas) if (p == null) return false;
+        foreach (var t in tabs) if (t == null) return false;
+        return true;
+    }
+
+    // Los botones del prefab no traen sus acciones (no se guardan en el prefab): se conectan aquí.
+    void IniciarDesdePrefab()
+    {
+        Activo = true;
+        musicaRegistrada = true;
+        Sonidos.Instancia?.EntrarInterfaz();
+        for (int i = 0; i < tabs.Length; i++)
+        {
+            int idx = i;
+            tabs[i].alClick = () => Ir(idx);
+            Conectar(tabs[i]);
+        }
+        volver.alClick = Cerrar;
+        Conectar(volver);
+        Ir(0);
+    }
+
+    static void Conectar(BotonPixel b)
+    {
+        var btn = b.GetComponent<Button>();
+        if (btn == null) return;
+        btn.onClick.RemoveAllListeners();
+        btn.onClick.AddListener(() => b.alClick?.Invoke());
+    }
+
     void Construir()
     {
         Activo = true;
         musicaRegistrada = true;
         Sonidos.Instancia?.EntrarInterfaz();
+        ConstruirEstructura();
+    }
+
+    // Arma todos los objetos de la pantalla. Lo usa el generador del prefab (Assets/Editor/CrearPrefabComoJugar.cs)
+    // y el respaldo por código.
+    public void ConstruirEstructura()
+    {
         g = GuiaAssets.Cargar();
         var raiz = transform;
 
@@ -124,7 +186,7 @@ public class ComoJugar : MonoBehaviour
         contenido = PixelUI.Panel(raiz, "Contenido", new Vector2(0f, -8f), new Vector2(1760f, 640f), PixelUI.Morado,
             new Color(0.04f, 0.03f, 0.09f), 3f, 2).rectTransform;
 
-        PixelUI.Boton(raiz, "VOLVER", new Vector2(0f, -400f), new Vector2(300f, 64f), 22f, Cerrar);
+        volver = PixelUI.Boton(raiz, "VOLVER", new Vector2(0f, -400f), new Vector2(300f, 64f), 22f, Cerrar);
 
         paginas = new[]
         {

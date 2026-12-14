@@ -76,42 +76,49 @@ public class PausaJuego : MonoBehaviour
     void Construir()
     {
         if (canvas != null) Destroy(canvas.gameObject);
-        canvas = PixelUI.CrearCanvas("Pausa", 200);
-        canvas.transform.SetParent(transform, false);
-        var raiz = canvas.transform;
 
-        var vel = PixelUI.Rect("Velo", raiz, Vector2.zero, Vector2.zero);
-        PixelUI.Estirar(vel);
-        var vi = vel.gameObject.AddComponent<Image>();
-        vi.color = new Color(0.02f, 0.01f, 0.05f, 0.78f);
+        PantallaPausa pantalla = null;
+        var prefab = Resources.Load<GameObject>("PantallaPausa");
+        if (prefab != null)
+        {
+            PixelUI.AsegurarEventSystem();
+            var go = Instantiate(prefab, transform, false);
+            go.name = "Pausa";
+            pantalla = go.GetComponent<PantallaPausa>();
+            if (pantalla == null || pantalla.datos == null || pantalla.continuar == null || pantalla.reiniciar == null ||
+                pantalla.comoJugar == null || pantalla.menu == null)
+            {
+                Destroy(go);
+                pantalla = null;
+            }
+            else canvas = go.GetComponent<Canvas>();
+        }
+        if (pantalla == null)
+        {
+            // Respaldo: si no existe el prefab, la pantalla se arma completa desde código
+            canvas = PixelUI.CrearCanvas("Pausa", 200);
+            canvas.transform.SetParent(transform, false);
+            pantalla = canvas.gameObject.AddComponent<PantallaPausa>();
+            pantalla.ConstruirEstructura();
+        }
 
-        PixelUI.Panel(raiz, "Marco", new Vector2(0f, 0f), new Vector2(760f, 860f), PixelUI.Cian,
-            new Color(0.07f, 0.05f, 0.13f, 0.98f), 4f, 2);
-        PixelUI.Texto(raiz, "PAUSA", 64f, PixelUI.Cian, new Vector2(0f, 340f), new Vector2(700f, 80f));
-
-        // tarjetita de estado
-        var estado = PixelUI.Panel(raiz, "Estado", new Vector2(0f, 220f), new Vector2(620f, 130f), PixelUI.Morado,
-            new Color(0.04f, 0.03f, 0.09f), 3f, 1);
-        datos = PixelUI.Texto(estado.transform, "", 22f, Color.white, Vector2.zero, new Vector2(580f, 110f));
-        datos.lineSpacing = 40f;
+        datos = pantalla.datos;
         ActualizarDatos();
+        pantalla.Conectar(Continuar, ReiniciarNivel, AbrirGuia, IrAlMenu);
+    }
 
-        var nav = canvas.gameObject.AddComponent<NavegadorBotones>();
-        var tam = new Vector2(560f, 82f);
-        nav.Agregar(PixelUI.Boton(raiz, "CONTINUAR", new Vector2(0f, 80f), tam, 30f, Continuar));
-        nav.Agregar(PixelUI.Boton(raiz, "REINICIAR NIVEL", new Vector2(0f, -30f), tam, 26f, () =>
-        {
-            Time.timeScale = 1f;
-            AudioListener.pause = false;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        }));
-        nav.Agregar(PixelUI.Boton(raiz, "COMO JUGAR", new Vector2(0f, -140f), tam, 28f, AbrirGuia));
-        nav.Agregar(PixelUI.Boton(raiz, "MENU PRINCIPAL", new Vector2(0f, -250f), tam, 26f, () =>
-        {
-            Time.timeScale = 1f;
-            AudioListener.pause = false;
-            SceneManager.LoadScene("Menu");
-        }));
+    void ReiniciarNivel()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    void IrAlMenu()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        SceneManager.LoadScene("Menu");
     }
 
     void ActualizarDatos()
