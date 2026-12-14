@@ -152,7 +152,7 @@ public class ComoJugar : MonoBehaviour
         ConstruirEstructura();
     }
 
-    // Arma todos los objetos de la pantalla. Lo usa el generador del prefab (Assets/Editor/CrearPrefabComoJugar.cs)
+    // Arma todos los objetos de la pantalla. Lo usa el prefab de la pantalla
     // y el respaldo por código.
     public void ConstruirEstructura()
     {

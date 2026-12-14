@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 
 // Referencias a la fuente y a los sprites que usan las pantallas hechas en código
-// (Cómo jugar, Pausa, notas). Se llena sola desde Assets/Editor/CrearGuiaAssets.cs
+// (Cómo jugar, Pausa, notas). Ya viene llenado en el Inspector
 // y vive en Assets/Resources/GuiaAssets.asset.
 public class GuiaAssets : ScriptableObject
 {
