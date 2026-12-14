@@ -7,7 +7,7 @@ using UnityEngine.UI;
 [ExecuteAlways]
 public class MenuPrincipal : MonoBehaviour
 {
-    static readonly string[] Generados = { "BotonComoJugar", "TextoVersion", "TextoCreditos" };
+    static readonly string[] Generados = { "BotonComoJugar", "BotonCreditos", "BotonSalir", "BarraVolumen", "TextoRecord", "TextoVersion", "TextoCreditos" };
 
     void OnEnable()
     {
@@ -22,7 +22,7 @@ public class MenuPrincipal : MonoBehaviour
     void Armar()
     {
         Limpiar();
-        CrearBotonComoJugar();
+        CrearBotones();
         CrearPie();
         // solo para vista previa: no se guardan en la escena ni aparecen en la jerarquía
         foreach (var n in Generados)
@@ -51,7 +51,7 @@ public class MenuPrincipal : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
         Limpiar();
-        CrearBotonComoJugar();
+        CrearBotones();
         CrearPie();
     }
 
@@ -88,21 +88,51 @@ public class MenuPrincipal : MonoBehaviour
         ComoJugar.Abrir();
     }
 
-    // El botón se arma solo, debajo del de jugar, con el mismo estilo de pixel art
-    void CrearBotonComoJugar()
+    public void AbrirCreditos()
+    {
+        Creditos.Abrir();
+    }
+
+    public void Salir()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    // Los botones se arman solos, en una fila debajo del de jugar, con el mismo estilo de pixel art
+    void CrearBotones()
     {
         var canvasRt = transform as RectTransform;
         if (canvasRt == null) return;
         var jugar = canvasRt.Find("BotonJugar") as RectTransform;
-        Vector2 pos = new Vector2(0f, -470f);
-        if (jugar != null) pos = jugar.anchoredPosition + new Vector2(0f, -jugar.sizeDelta.y * 0.5f - 70f);
+        float y = -428f;
+        if (jugar != null) y = jugar.anchoredPosition.y - jugar.sizeDelta.y * 0.5f - 70f;
 
-        var b = PixelUI.Boton(canvasRt, "COMO JUGAR", pos, new Vector2(520f, 90f), 30f, AbrirComoJugar);
-        b.name = "BotonComoJugar";
+        var tam = new Vector2(440f, 90f);
+        Hacer(canvasRt, "BotonComoJugar", "COMO JUGAR", new Vector2(-470f, y), tam, 28f, AbrirComoJugar);
+        Hacer(canvasRt, "BotonCreditos", "CREDITOS", new Vector2(0f, y), tam, 28f, AbrirCreditos);
+        Hacer(canvasRt, "BotonSalir", "SALIR", new Vector2(470f, y), tam, 28f, Salir);
+
+        // barra de volumen arriba a la izquierda y récord arriba a la derecha
+        BarraVolumen.Crear(canvasRt, new Vector2(-720f, 478f), new Vector2(420f, 80f), !Application.isPlaying);
+
+        var rec = PixelUI.Texto(canvasRt, "RECORD " + Progreso.Record.ToString("0000"), 26f, PixelUI.Amarillo,
+            new Vector2(580f, 482f), new Vector2(700f, 44f), TextAlignmentOptions.Right);
+        rec.name = "TextoRecord";
+    }
+
+    BotonPixel Hacer(RectTransform padre, string nombre, string texto, Vector2 pos, Vector2 tam, float fuente, System.Action accion)
+    {
+        var b = PixelUI.Boton(padre, texto, pos, tam, fuente, accion);
+        b.name = nombre;
         b.Seleccionar(false);
-        if (!Application.isPlaying) return;
+        if (!Application.isPlaying) return b;
         var mover = b.gameObject.AddComponent<ResaltarAlPasar>();
         mover.boton = b;
+        return b;
     }
 
     void Update()

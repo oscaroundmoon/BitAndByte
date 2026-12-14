@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 //   F9  -> los dos jugadores aparecen justo antes de la reja del jefe (caminas hacia adentro y empieza)
 //   F10 -> los dos aparecen dentro de la arena y la pelea empieza de inmediato
 //   F11 o F8 -> los dos aparecen en el portal de salida (para ver la pantalla de nivel completado)
+//   F7  -> se pierden todas las vidas (para ver la pantalla de derrota)
 #if UNITY_EDITOR || DEBUG
 public class AtajosPrueba : MonoBehaviour
 {
@@ -24,6 +25,14 @@ public class AtajosPrueba : MonoBehaviour
         if (kb.f9Key.wasPressedThisFrame) Mover(-3f);
         if (kb.f10Key.wasPressedThisFrame) Mover(1.5f);
         if ((kb.f11Key.wasPressedThisFrame || kb.f8Key.wasPressedThisFrame)) AlPortal();
+        if (kb.f7Key.wasPressedThisFrame) PerderTodo();
+    }
+
+    void PerderTodo()
+    {
+        var c = ControlNivel.Instancia;
+        if (c == null) return;
+        while (c.vidas > 0) c.PerderVida();
     }
 
     void AlPortal()

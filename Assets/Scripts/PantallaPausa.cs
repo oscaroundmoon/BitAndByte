@@ -19,6 +19,8 @@ public class PantallaPausa : MonoBehaviour
         Enlazar(nav, reiniciar, alReiniciar);
         Enlazar(nav, comoJugar, alComoJugar);
         Enlazar(nav, menu, alMenu);
+        // la barra de volumen no está en el prefab: se dibuja aquí, debajo de los botones
+        if (transform.Find("BarraVolumen") == null) BarraVolumen.Crear(transform, new Vector2(0f, -362f), new Vector2(560f, 86f));
     }
 
     static void Enlazar(NavegadorBotones nav, BotonPixel b, System.Action accion)

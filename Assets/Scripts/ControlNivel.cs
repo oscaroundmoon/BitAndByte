@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -19,6 +20,7 @@ public class ControlNivel : MonoBehaviour
     public int TotalAcumulado => Progreso.fragmentosTotal + TotalFragmentos;
 
     bool guardado;
+    public bool NuevoRecord { get; private set; }       // al terminar el nivel: ¿se superó el récord?
 
     float escudoHasta;
     public bool EscudoActivo => Time.time < escudoHasta;
@@ -48,6 +50,7 @@ public class ControlNivel : MonoBehaviour
         guardado = true;
         Progreso.vidas = vidas;
         Progreso.puntos = Puntos;
+        NuevoRecord = Progreso.RegistrarRecord(Puntos);
         Progreso.fragmentos += Fragmentos;
         Progreso.fragmentosTotal += TotalFragmentos;
     }
@@ -84,9 +87,24 @@ public class ControlNivel : MonoBehaviour
             // al reintentar vuelve con las vidas completas (los puntos regresan a los del inicio del nivel)
             if (Progreso.vidas < vidasMax) Progreso.vidas = vidasMax;
             if (s != null) s.Terminar(s.derrota);
+            bool nuevo = Progreso.RegistrarRecord(Puntos);
+            MostrarResultadoDerrota(nuevo);
             if (pantallaCaido != null) pantallaCaido.SetActive(true);
             Time.timeScale = 0f;
         }
         else if (s != null) s.Sonar(s.golpe);
+    }
+
+    // En la pantalla de derrota, el subtítulo muestra los puntos logrados y el récord
+    void MostrarResultadoDerrota(bool nuevo)
+    {
+        if (pantallaCaido == null) return;
+        foreach (var t in pantallaCaido.GetComponentsInChildren<TMP_Text>(true))
+        {
+            if (t.name != "Subtitulo") continue;
+            string rec = nuevo ? "<color=" + PixelUI.CianHex + ">NUEVO RECORD</color>" : "RECORD " + Progreso.Record.ToString("0000");
+            t.text = "<color=" + PixelUI.AmarilloHex + ">PUNTOS " + Puntos.ToString("0000") + "</color>   " + rec;
+            return;
+        }
     }
 }

@@ -97,7 +97,8 @@ public class ResumenNivel : MonoBehaviour
         t.overflowMode = TextOverflowModes.Overflow;
         t.textWrappingMode = TextWrappingModes.NoWrap;
         t.color = new Color(1f, 0.89f, 0.24f);
-        t.text = "PUNTOS TOTALES " + control.Puntos.ToString("0000");
+        string rec = control.NuevoRecord ? "<color=" + PixelUI.CianHex + ">NUEVO RECORD</color>" : "RECORD " + Progreso.Record.ToString("0000");
+        t.text = "PUNTOS TOTALES " + control.Puntos.ToString("0000") + "   " + rec;
 
         // los botones bajan un poco para que no se amontone
         foreach (var b in GetComponentsInChildren<Button>(true))

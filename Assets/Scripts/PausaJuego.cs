@@ -35,6 +35,7 @@ public class PausaJuego : MonoBehaviour
     {
         var kb = Keyboard.current;
         if (kb == null) return;
+        if (kb.mKey.wasPressedThisFrame) Volumen.AlternarSilencio();     // M: silencio en cualquier pantalla
         if (!kb.escapeKey.wasPressedThisFrame && !kb.pKey.wasPressedThisFrame) return;
         if (ComoJugar.Activo || ComoJugar.FrameCierre == Time.frameCount) return;
 
